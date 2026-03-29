@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Words Left Unspoken</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Spectral:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Spectral', serif;
+            background: linear-gradient(135deg, 
+                #2c1810 0%, 
+                #3e2723 20%, 
+                #4e342e 40%, 
+                #5d4037 60%, 
+                #6d4c41 80%, 
+                #8d6e63 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Hiệu ứng cánh hoa rơi */
+        .petals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            font-size: 18px;
+            animation: petalFall linear infinite;
+            color: #ff6b9d;
+            text-shadow: 0 0 10px rgba(255, 107, 157, 0.8);
+        }
+
+        @keyframes petalFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: linear-gradient(145deg, 
+                rgba(255, 248, 250, 0.98) 0%, 
+                rgba(255, 245, 247, 0.95) 100%);
+            backdrop-filter: blur(25px);
+            border-radius: 25px;
+            padding: 50px 60px;
+            max-width: 850px;
+            width: 95%;
+            box-shadow: 
+                0 30px 60px rgba(76, 52, 46, 0.6),
+                0 0 0 1px rgba(255, 255, 255, 0.9),
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                0 20px 40px rgba(199, 42, 42, 0.4);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid rgba(255, 107, 157, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(60px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .title-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+            flex-wrap: nowrap;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+            font-weight: 700;
+            font-style: italic;
+            background: linear-gradient(135deg, 
+                #8b0000 0%, 
+                #a52a2a 25%, 
+                #b22222 50%, 
+                #dc143c 75%, 
+                #ff1744 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 
+                0 6px 20px rgba(139, 0, 0, 0.7),
+                0 2px 4px rgba(255, 0, 0, 0.5),
+                0 1px 0 rgba(255,255,255,0.9);
+            letter-spacing: -0.5px;
+            line-height: 1;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .title-icon {
+            font-size: clamp(2rem, 5vw, 3rem);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .letter-wrapper {
+            max-width: 780px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .letter {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 2.8vw, 1.6rem);
+            line-height: 1.75;
+            font-weight: 300;
+            font-style: italic;
+            color: #4a2c2a;
+            text-align: justify;
+            margin-bottom: 35px;
+            position: relative;
+            text-shadow: 0 0.5px 1px rgba(0,0,0,0.08);
+            hyphens: auto;
+        }
+
+        .letter::before {
+            content: '✦';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: #b22222;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 500;
+            font-style: italic;
+            background: linear-gradient(135deg, #8b0000, #b22222);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 35px;
+            text-shadow: 0 2px 8px rgba(139, 0, 0, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        .signature .sub {
+            font-size: 0.65em;
+            font-weight: 400;
+            color: #8b4513;
+            display: block;
+            margin-top: 8px;
+            font-style: normal;
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 2.5rem;
+            color: #ff6b9d;
+            opacity: 0.8;
+            text-shadow: 0 0 15px rgba(255, 107, 157, 0.6);
+        }
+
+        .dec-left-top { top: -15px; left: -15px; }
+        .dec-right-top { top: -15px; right: -15px; }
+        .dec-left-bot { bottom: -15px; left: -15px; }
+        .dec-right-bot { bottom: -15px; right: -15px; }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 40px;
+                width: 92%;
+            }
+            
+            .title-wrapper {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .letter {
+                font-size: 1.1rem;
+                line-height: 1.7;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 35px 30px;
+            }
+        }
+
+        .container:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 35px 70px rgba(76, 52, 46, 0.7),
+                0 0 0 1px rgba(255, 255, 255, 1);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+    </style>
+</head>
+<body>
+    <div class="petals" id="petals"></div>
+    
+    <div class="container">
+        <div class="decoration dec-left-top">💌</div>
+        <div class="decoration dec-right-top">✨</div>
+        <div class="decoration dec-left-bot">🌹</div>
+        <div class="decoration dec-right-bot">💝</div>
+        
+        <div class="title-wrapper">
+            <span class="title-icon">💕</span>
+            <h1 class="title">Words Left Unspoken</h1>
+            <span class="title-icon">💕</span>
+        </div>
+        
+        <div class="letter-wrapper">
+            <div class="letter">
+                To the boy I like, this one's for u,<br><br>
+                
+                Có lẽ khi nhận được những dòng này, anh sẽ băn khoăn em là ai và tại sao lại có sự xuất hiện này. Nhưng anh không cần phải tìm hiểu chi đâu, em chỉ muốn anh biết một điều thôi là em thích anh, thích rất nhiều. Rất lâu rùi em mới lại cảm giác thích ai đó như vậy.<br><br>
+
+                Chính em cũng chẳng hiểu tại sao nữa, chỉ biết là từ lần đầu khi thấy anh đã thấy thích. Dù mình chưa một lần trò chuyện, dù có thể trong thế giới của anh, em vẫn là một người lạ, nhưng với em, anh lại là một điều gì đó rất đặc biệt^^<br><br>
+
+                Em gửi những dòng này vì em sắp xoá hết socials để tập trung hoàn toàn cho những kỳ thi quan trọng sắp tới của em. Điều em tiếc chỉ là không được theo dõi anh trên mxh nữa thui, hơi bùn nên em mới nghĩ đến chuyện viết mấy cái dòng này gửi anh. À mà anh đừng hẩm lìu em là biến thái hay gì nhé, em chỉ vô tình thấy email anh qua cái post pass đồ anh up bên ig ấy ạ chứ không có gì đâu huhu.<br><br>
+
+                Em cũng có đọc được bình luận của anh rằng phải hai năm nữa, khi học xong anh mới sẵn sàng cho một mối quan hệ và iu ai đó. Điều đó làm em càng thêm trân trọng anh vì em nghĩ chắc hẳn anh là người luôn ưu tiên cho sự nghiệp và học vấn. Chúc anh luôn vững vàng và đạt được mọi kết quả thật tốt trên con đường mình chọn nhé.<br><br>
+                
+                💕
+
+            </div>
+
+    </div>
+
+    <script>
+        // Cánh hoa rơi Burgundy Valentine
+        const petals = ['💖', '💕', '💗', '💝', '🌸', '🌹', '✨', '💫'];
+        
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.innerHTML = petals[Math.floor(Math.random() * petals.length)];
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            petal.style.fontSize = (Math.random() * 8 + 14) + 'px';
+            
+            document.getElementById('petals').appendChild(petal);
+            
+            setTimeout(() => petal.remove(), 7000);
+        }
+
+        setInterval(createPetal, 400);
+
+        // Click explosion
+        document.addEventListener('click', function(e) {
+            for(let i = 0; i < 15; i++) {
+                setTimeout(() => createPetal(), i * 70);
+            }
+        });
+    </script>
+</body>
+</html>
